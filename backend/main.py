@@ -1,3 +1,5 @@
+
+from backend.routes.auth import router as auth_router
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -9,7 +11,7 @@ app = FastAPI(
     description="AI Agent Security, Governance and Forensics Platform",
     version="0.1.0"
 )
-
+app.include_router(auth_router)
 
 @app.get("/")
 def home():
